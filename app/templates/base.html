@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Lab 3{% endblock %} — Docker Compose</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  {# ── Navigation ── #}
+  <nav>
+    <a class="nav-logo" href="/">LAB_3 // DOCKER_COMPOSE</a>
+    <div class="nav-links">
+      <a href="/"            class="{{ 'active' if active_page == 'home' }}">HOME</a>
+      <a href="/api/info"    class="{{ 'active' if active_page == 'info' }}">API_INFO</a>
+      <a href="/api/counter" class="{{ 'active' if active_page == 'counter' }}">COUNTER</a>
+    </div>
+  </nav>
+
+  {# ── Page content ── #}
+  <div class="wrap">
+    {% block content %}{% endblock %}
+
+    {# ── Footer ── #}
+    <footer>
+      <span>© 2026 LAB_3 · CHNU</span>
+      <span>FLASK + NGINX + REDIS</span>
+      <span>Andriy Vlonha</span>
+      <span>42-CS</span>
+    </footer>
+  </div>
+
+</body>
+</html>

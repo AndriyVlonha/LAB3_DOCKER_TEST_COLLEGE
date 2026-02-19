@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% set active_page = "counter" %}
+{% block title %}Лічильник{% endblock %}
+
+{% block content %}
+
+  {# ── Hero ── #}
+  <div class="hero">
+    <div class="badge f1">
+      <span class="badge-dot"></span>
+      GET /api/counter
+    </div>
+    <h1 class="hero-title f2" style="font-size: clamp(28px, 4vw, 52px)">
+      Лічильник<br>
+      <span>відвідувань</span>
+    </h1>
+    <p class="hero-sub f3">
+      Дані зберігаються у Redis між перезапусками контейнерів.
+    </p>
+  </div>
+
+  {# ── Counter or error ── #}
+  {% if error %}
+    <div class="error-box f3">
+      ⚠ Redis недоступний:<br>{{ error }}
+    </div>
+
+  {% else %}
+    <div class="counter-card f3">
+      <div class="counter-num">{{ count }}</div>
+      <div class="counter-label">Загальна кількість відвідувань</div>
+      <a href="/api/counter" class="btn">↻&nbsp;&nbsp;Оновити лічильник</a>
+    </div>
+  {% endif %}
+
+  <hr class="divider">
+
+  {# ── Info cards ── #}
+  <div class="cards f4">
+
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Redis Storage</div>
+      <div class="card-desc">
+        Ключ: <code style="color: var(--neon)">visit_count</code><br>
+        Тип: INTEGER (INCR)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Персистентність</div>
+      <div class="card-desc">
+        Дані зберігаються у Docker Volume і не втрачаються після перезапуску.
+      </div>
+    </div>
+
+  </div>
+
+{% endblock %}

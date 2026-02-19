@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set active_page = "info" %}
+{% block title %}API Info{% endblock %}
+
+{% block content %}
+
+  {# ── Hero ── #}
+  <div class="hero">
+    <div class="badge f1">
+      <span class="badge-dot"></span>
+      GET /api/info
+    </div>
+    <h1 class="hero-title f2" style="font-size: clamp(28px, 4vw, 52px)">
+      Інформація<br>
+      <span>про сервіс</span>
+    </h1>
+    <p class="hero-sub f3">JSON-відповідь з метаданими поточного Docker-додатку.</p>
+  </div>
+
+  {# ── JSON viewer ── #}
+  <p class="section-label f3">→ Відповідь сервера</p>
+  <div class="json-box f4">
+    {<br>
+    {% for key, value in data.items() %}
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="json-key">"{{ key }}"</span>:
+
+      {% if value is string %}
+        <span class="json-str">"{{ value }}"</span>
+
+      {% elif value is number %}
+        <span class="json-num">{{ value }}</span>
+
+      {% elif value is iterable %}
+        <span class="json-arr">[
+          {% for item in value %}
+            <span class="json-str">"{{ item }}"</span>{% if not loop.last %}, {% endif %}
+          {% endfor %}
+        ]</span>
+
+      {% endif %}
+
+      {% if not loop.last %},{% endif %}<br>
+    {% endfor %}
+    }
+  </div>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% set active_page = "home" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+  {# ── Hero ── #}
+  <div class="hero">
+    <div class="badge f1">
+      <span class="badge-dot"></span>
+      Online
+    </div>
+    <h1 class="hero-title f2">
+      Лабораторна<br>
+      <span>Робота №3</span>
+    </h1>
+    <p class="hero-sub f3">
+      Демонстрація розгортання мікросервісної архітектури<br>
+      з використанням Docker Compose.
+    </p>
+  </div>
+
+  {# ── Active services ── #}
+  <p class="section-label f3">→ Активні сервіси</p>
+  <div class="services f3">
+    <div class="svc">
+      <div class="svc-dot"></div>
+      <div>
+        <div class="svc-name">Flask</div>
+        <div class="svc-desc">Python веб-сервер</div>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-dot blue"></div>
+      <div>
+        <div class="svc-name">Nginx</div>
+        <div class="svc-desc">Реверс-проксі</div>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-dot purple"></div>
+      <div>
+        <div class="svc-name">Redis</div>
+        <div class="svc-desc">In-memory база</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  {# ── API route cards ── #}
+  <p class="section-label f4">→ Маршрути API</p>
+  <div class="cards f4">
+
+    <a href="/api/info" class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">API Info</div>
+      <div class="card-desc">Інформація про поточний сервіс, версію та конфігурацію.</div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+    <a href="/api/counter" class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Лічильник</div>
+      <div class="card-desc">Кількість відвідувань, збережених у Redis між сесіями.</div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+  </div>
+
+{% endblock %}

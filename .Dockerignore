@@ -1,0 +1,36 @@
+# Git
+.git
+.gitignore
+
+# Python кеш
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.pyc
+
+# Віртуальне середовище
+venv/
+env/
+.venv/
+
+# Секретні файли — НЕ включати в образ!
+.env
+*.env
+
+# Логи
+*.log
+logs/
+
+# IDE файли
+.vscode/
+.idea/
+*.swp
+
+# Docker файли (не потрібні всередині образу)
+docker-compose.yml
+Dockerfile
+
+# README
+README.md
